@@ -478,7 +478,8 @@ function subsFor(L){return [
  {t:"Apply",r:function(){return el("div",{},[el("h2",{text:"Apply what you know"}),el("p",{class:"muted",text:"More than one answer may look right. Choose the best one."}),quiz(L.id+"-apply",L.apply,{title:L.title})]);}},
  {t:L.lens,r:function(){return lensScreen(L);}},
  {t:"Recall",r:function(){return recallScreen(L);}},
- {t:"Mastery",r:function(){return el("div",{},[el("h2",{text:"Mastery round"}),el("p",{class:"muted",text:"Every question from this lab, in a new order. Get them all right first time to set a personal best, then beat it."}),quiz(L.id+"-mastery",labQs(L),{title:L.title,onDone:function(){S.done[L.id]=1;save();}})]);}}];}
+ {t:"Mastery",r:function(){return el("div",{},[el("h2",{text:"Mastery round"}),el("p",{class:"muted",text:"Every question from this lab, in a new order. Get them all right first time to set a personal best, then beat it."}),quiz(L.id+"-mastery",labQs(L),{title:L.title,onDone:function(){S.done[L.id]=1;save();}}),sendCard()]);}}];}
+function sendCard(){return el("div",{class:"card",style:"margin-top:16px;display:flex;align-items:center;gap:16px"},[el("div",{style:"flex:1"},[el("b",{text:"Send your results to Leah"}),el("div",{class:"small muted",text:"Make a picture of your scores to save or share."})]),el("button",{class:"btn",text:"Make my results card",onclick:function(){S.view="results";save();render();scrollTo(0,0);}})]);}
 function teach(L,i){var T=L.learn[i];
  return el("div",{class:"grid2"},[el("div",{class:"card paper"},[el("span",{class:"label",text:L.dates}),el("h2",{text:T.h}),el("ul",{class:"pts"},T.pts.map(function(p){return el("li",{text:p});}))]),
   el("div",{},[quiz(L.id+"-l"+i,T.qs,{title:"Check"})])]);}
