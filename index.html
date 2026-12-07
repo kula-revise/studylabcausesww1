@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causes of the First World War: study labs</title>
+<style>
+:root{--navy:#131C31;--navy-2:#1A2440;--navy-3:#27324D;--pink:#FF4D94;--pink-deep:#D81B6A;--pink-hover:#B81459;--cream:#F2EFE8;--paper:#FAF7EF;--white:#FFFFFF;--blue:#33587A;--blue-deep:#2E5675;--blue-tint:#E8EEF4;--green:#3BA060;--green-text:#237645;--green-tint:#E6F3EA;--amber:#E0A52A;--amber-text:#8A5E08;--amber-tint:#FBF1DA;--hi:#EED296;--line:#DDD8CC;--muted:#566074}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--navy);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+textarea,input[type=text]{font:16px/1.6 Georgia,"Times New Roman",serif;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--white);color:var(--navy)}
+textarea:focus,input:focus{outline:none;border-color:var(--blue)}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:30px;letter-spacing:-.01em}
+h2{font-size:24px}
+h3{font-size:18px}
+p{margin:0 0 .8em}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 22px}
+.top .ttl{font-weight:700;letter-spacing:.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--navy-3);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+.chip .n{color:var(--hi)}
+.chip.fire .n{color:var(--pink)}
+.chip.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 52px)}
+.rail{background:var(--navy-2);color:#cfd6e6;padding:18px 12px;position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto}
+.rail .grp{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#8f9bb6;margin:14px 10px 6px}
+.rail button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:inherit;padding:8px 10px;border-radius:8px;font-size:15px}
+.rail button:hover{background:var(--navy-3)}
+.rail button.on{background:var(--pink);color:#fff;font-weight:700}
+.rail .dot{width:22px;height:22px;border-radius:50%;border:2px solid #56627f;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.rail button.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.rail button.locked{opacity:.45;cursor:not-allowed}
+.main{padding:26px 34px 60px;max-width:1300px;width:100%}
+.qstrip{background:var(--navy);color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:18px;display:flex;gap:16px;align-items:flex-start}
+.qstrip .lab{background:var(--pink);border-radius:6px;padding:2px 9px;font-weight:700;font-size:13px;white-space:nowrap;margin-top:2px}
+.qstrip .q{font-family:Georgia,serif;font-size:17px}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.subtabs span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--white);border:1px solid var(--line);color:var(--muted)}
+.subtabs span.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.subtabs span.ok{background:var(--green-tint);color:var(--green-text);border-color:#bfe0ca}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.paper{background:var(--paper)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.label{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--blue);margin-bottom:6px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:700}
+.btn:hover{background:var(--pink-hover)}
+.btn:disabled{background:#c9c3b8;cursor:not-allowed}
+.btn.ghost{background:var(--white);color:var(--navy);border:1.5px solid var(--navy)}
+.btn.ghost:hover{background:var(--blue-tint)}
+.btn.sm{padding:7px 13px;font-size:14px}
+.nextrow{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.gatehint{color:var(--muted);font-size:14px;flex:1;text-align:right}
+.opt{display:block;width:100%;text-align:left;background:var(--white);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;margin:0 0 9px}
+.opt:hover{border-color:var(--blue)}
+.opt.picked{border-color:var(--blue);background:var(--blue-tint)}
+.opt.right{border-color:var(--green);background:var(--green-tint)}
+.opt.wrong{border-color:var(--amber);background:var(--amber-tint)}
+.opt.missed{border:2px dashed var(--green)}
+.opt:disabled{cursor:default}
+.note{background:var(--blue-tint);border-left:4px solid var(--blue);border-radius:8px;padding:11px 14px;margin:10px 0}
+.note.ok{background:var(--green-tint);border-color:var(--green)}
+.note.fix{background:var(--amber-tint);border-color:var(--amber)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--white);border:1.5px solid var(--line);border-radius:8px;padding:6px 11px;font-size:14px}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg button.right{background:var(--green);color:#fff;border-color:var(--green)}
+.seg button.wrong{background:var(--amber);color:#fff;border-color:var(--amber)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px}
+.tag.w{background:#e9e1f6;color:#4e3a7a}
+.tag.j{background:#fde3ec;color:#9b1c4b}
+.tag.s{background:var(--green-tint);color:var(--green-text)}
+.tag.o{background:var(--blue-tint);color:var(--blue-deep)}
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:12px;padding:9px 14px;margin-bottom:12px}
+.timer .clock{font-variant-numeric:tabular-nums;font-size:26px;font-weight:800;letter-spacing:.04em;min-width:86px}
+.timer button{background:var(--navy-3);color:#fff;border:0;border-radius:7px;padding:5px 10px;font-size:14px}
+.timer button.on{background:var(--pink)}
+.timer .bar{flex:1;min-width:50px;height:8px;background:var(--navy-3);border-radius:4px;overflow:hidden}
+.timer .bar i{display:block;height:100%;background:var(--hi);width:0}
+.timer.end{animation:flash 1s 3}
+@keyframes flash{50%{background:var(--pink)}}
+.wc{font-size:14px;color:var(--muted);margin-top:6px}
+.wc b{color:var(--navy)}
+.qz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--green);transition:width .3s}
+.sw{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;background:var(--navy);color:var(--hi);border-radius:8px;padding:3px 12px;min-width:76px;text-align:center}
+.sw.fast{color:#7fe0a0}
+.speed{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;margin-left:8px;background:var(--blue-tint);color:var(--blue-deep)}
+.qz-q{font-size:19px;font-weight:600;margin-bottom:14px}
+.fc-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fc{perspective:800px;height:150px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px}
+.fc .f{background:var(--navy);color:#fff;font-weight:600}
+.fc .b{background:var(--green-tint);border:1.5px solid var(--green);transform:rotateY(180deg)}
+.fact{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--white)}
+.fact.ok{border-color:var(--green);background:var(--green-tint)}
+.fact.bad{border-color:var(--amber);background:var(--amber-tint)}
+.fact .txt{margin-bottom:8px}
+.scale{display:flex;flex-direction:column;align-items:center;padding:10px 0 4px}
+.beam{width:300px;height:10px;background:var(--navy);border-radius:5px;position:relative;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.pan{position:absolute;top:10px;width:110px;text-align:center}
+.pan .bowl{height:46px;border-radius:0 0 60px 60px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:20px}
+.pan.l{left:-30px}.pan.r{right:-30px}
+.pan.l .bowl{background:var(--green)}.pan.r .bowl{background:var(--blue)}
+.pan .cap{font-size:12px;font-weight:700;margin-top:4px}
+.post{width:10px;height:90px;background:var(--navy);margin-top:68px}
+.base{width:120px;height:10px;background:var(--navy);border-radius:5px}
+.slrow{display:grid;grid-template-columns:1.2fr 1.4fr 0;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.slrow input{width:100%}
+.slrow .v{font-weight:700;color:var(--blue);margin-left:6px}
+.plan-row{display:grid;grid-template-columns:40px 1.4fr 2.4fr 120px 100px;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px;background:var(--white)}
+.st{font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px;text-align:center}
+.st.ready{background:var(--green-tint);color:var(--green-text)}
+.st.prog{background:var(--amber-tint);color:var(--amber-text)}
+.st.none{background:#eee;color:var(--muted)}
+.rank{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--white)}
+.rank .num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.rank .nm{flex:1;font-weight:600}
+.rank.off{opacity:.5}
+.rank.off .num{background:#aaa}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.chk input{margin-top:5px;width:18px;height:18px;flex:none}
+.ladder{display:flex;flex-direction:column;gap:6px}
+.ladder div{border:1.5px solid var(--line);border-radius:8px;padding:7px 12px;font-size:14px}
+.ladder div.hit{border-color:var(--green);background:var(--green-tint)}
+.fb{background:var(--navy);color:#fff;border-radius:14px;padding:16px 20px;margin-top:14px}
+.fb h3{color:var(--hi)}
+.fitem{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:15px}
+.fitem .t{font-size:12px;font-weight:800;border-radius:5px;padding:2px 7px;flex:none;margin-top:2px}
+.fitem .t.ok{background:var(--green);color:#fff}
+.fitem .t.fix{background:var(--amber);color:var(--navy)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;opacity:0;transition:all .35s;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.25);pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.start{max-width:900px;margin:40px auto}
+.essay{font-family:Georgia,serif;white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.side{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.side ul{margin:6px 0 0;padding-left:18px}
+.side li{margin-bottom:5px}
+.wgrid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+.persp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--white)}
+.persp .who{font-weight:700}
+.stats{display:flex;gap:14px;flex-wrap:wrap}
+.stat{background:var(--navy);color:#fff;border-radius:12px;padding:14px 18px;min-width:150px}
+.stat b{display:block;font-size:30px;color:var(--hi)}
+.hidden{display:none}
+
+.main{margin:0 auto}
+.start{max-width:980px;margin:34px auto;padding:0 20px}
+.labcard{display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.labcard .num{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.labcard.done .num{background:var(--green)}
+.labcard .lt{flex:1}
+a.btn{display:inline-block;text-decoration:none}
+.labhead{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.pts{margin:0;padding-left:20px}.pts li{margin-bottom:9px}
+.rrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;margin-bottom:6px}
+.rrow.ok{background:var(--green-tint)}.rrow.miss{background:var(--amber-tint)}
+.rrow .t{font-size:12px;font-weight:800;min-width:56px}.rrow .rt{flex:1}
+.fc .f{font-size:16px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="ttl">The causes of the First World War: study labs</div>
+  <span class="chip" id="cPts">★ <span class="n" id="nPts">0</span> pts</span>
+  <span class="chip fire" id="cStr">🔥 streak <span class="n" id="nStr">0</span></span>
+  <span class="chip">best <span class="n" id="nBest">0</span></span>
+</div>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+<script>
+"use strict";
+var LABS=[
+{id:"L1",title:"Alliances: from Bismarck to two blocs",dates:"1871 to 1907",lens:"Continuity and change",
+ learn:[
+  {h:"Bismarck's system, 1871 to 1890",pts:[
+   "After uniting Germany in 1871, Chancellor Bismarck wanted peace, so Germany could keep what it had won.",
+   "France wanted Alsace-Lorraine back, so Bismarck worked to keep France isolated, with no allies.",
+   "1873: the Three Emperors' League (Dreikaiserbund) linked Germany, Austria-Hungary and Russia.",
+   "1879: the Dual Alliance, a defensive alliance between Germany and Austria-Hungary. Italy joined in 1882, making the Triple Alliance.",
+   "1887: the Reinsurance Treaty, in which Germany and Russia promised to stay neutral if the other went to war, with some exceptions."],
+   qs:[
+    ["What was the main aim of Bismarck's alliance system?",["To keep France isolated and without allies","To build a German empire in Africa and Asia","To prepare Germany for a war against Russia","To bring Britain into an alliance with Germany"],0,"An isolated France could not hope to win back Alsace-Lorraine."],
+    ["Which 1887 agreement linked Germany and Russia?",["The Dual Alliance","The Reinsurance Treaty","The Triple Alliance","The Entente Cordiale"],1,"The Dual Alliance (1879) linked Germany and Austria-Hungary; the Entente Cordiale (1904) linked Britain and France."]]},
+  {h:"Two blocs form, 1890 to 1907",pts:[
+   "1890: Kaiser Wilhelm II dismissed Bismarck, and Germany did not renew the Reinsurance Treaty.",
+   "1894: France and Russia formed an alliance. Germany now faced the danger of war on two fronts.",
+   "Britain had avoided European alliances, but German naval building and Weltpolitik worried it.",
+   "1904: the Entente Cordiale. Britain and France settled their colonial disputes, including over Egypt and Morocco.",
+   "1907: the Anglo-Russian Convention settled disputes over Persia, Afghanistan and Tibet, completing the Triple Entente.",
+   "The Entente was an understanding, not a binding military alliance."],
+   qs:[
+    ["Why did the end of the Reinsurance Treaty in 1890 matter?",["It forced Austria-Hungary to leave its alliance with Germany","It left Russia free to ally with France, ending France's isolation","It brought Britain into the Triple Alliance against Russia","It allowed Russia to take Bosnia from the Ottoman Empire"],1,"Within four years France and Russia were allies."],
+    ["What did the Entente Cordiale of 1904 mainly do?",["Committed Britain to send an army to defend France from Germany","Ended the naval race between Britain and Germany","Settled colonial disputes between Britain and France","United Britain, France and Russia in a binding military alliance"],2,"It was an agreement on colonies, not a promise to fight."]]}],
+ apply:[
+  ["Which change after 1890 did most to create the danger of a two-front war for Germany?",["The Anglo-Japanese alliance of 1902","The Franco-Russian alliance of 1894","Italy joining the Triple Alliance in 1882","The Entente Cordiale of 1904"],1,"France to the west and Russia to the east were now allies."],
+  ["Which best describes how far the alliance system had changed by 1907?",["Germany had kept its allies and isolated France even further","Britain had joined Germany and Austria-Hungary against France and Russia","Every Great Power had signed treaties binding it to fight for its allies","A system that isolated France had become two blocs, with Germany feeling encircled"],3,"The change is the key point: from France isolated to Germany feeling surrounded."],
+  ["Which fact most challenges the view that the alliances made a general war certain?",["Russia backed Serbia, a fellow Slav state, in July 1914","Italy, a Triple Alliance member, stayed neutral in 1914","France mobilised after Germany declared war on Russia","Germany backed Austria-Hungary with the blank cheque"],1,"If the alliances were automatic, Italy would have fought. Leaders still chose whether to go to war."]],
+ cl:{qs:[
+  ["Between 1871 and 1914, what stayed the same?",["Germany's alliance with Russia","French hostility to Germany over Alsace-Lorraine","Britain's refusal to make any agreements with European powers","Italy's loyal support for Germany and Austria-Hungary"],1,"This is a continuity. The other three all changed."],
+  ["What was the biggest change in Germany's position between 1890 and 1907?",["From a divided state to a united empire","From protected by alliances to feeling surrounded by hostile powers","From a colonial empire to a country with no colonies","From an ally of Britain to an enemy of Austria-Hungary"],1,"Germany united in 1871, before this period."]],
+  task:"In two sentences: what changed in Europe's alliances between 1871 and 1907, and what stayed the same?"},
+ recall:{prompt:"Write everything you remember about the alliances, 1871 to 1907. Dates, names, what each agreement did.",
+  pts:[
+   ["Bismarck aimed to keep France isolated",/isolat|bismarck/i],
+   ["Dual Alliance (1879) and Triple Alliance (1882)",/dual alliance|triple alliance|1879|1882/i],
+   ["The Reinsurance Treaty was not renewed in 1890",/reinsurance|1890/i],
+   ["France and Russia allied in 1894",/1894|franco-russian|france and russia|russia and france/i],
+   ["Entente Cordiale between Britain and France, 1904",/entente cordiale|1904/i],
+   ["Anglo-Russian Convention, 1907, completing the Triple Entente",/1907|triple entente|anglo-russian/i]]}
+},
+{id:"L2",title:"Empire and crisis",dates:"1897 to 1913",lens:"Cause and consequence",
+ learn:[
+  {h:"Weltpolitik and Morocco",pts:[
+   "From 1897 Germany followed Weltpolitik, a 'world policy' to win colonies, a large navy and status as a world power.",
+   "Germany, united only in 1871, had far fewer colonies than Britain or France.",
+   "1905: the Kaiser visited Tangier and backed Moroccan independence, challenging France.",
+   "1906: at the Algeciras Conference most powers backed France. Only Austria-Hungary supported Germany, and Britain and France drew closer.",
+   "1911: Germany sent the gunboat Panther to Agadir. Britain warned Germany, and Germany accepted part of the French Congo in exchange."],
+   qs:[
+    ["What was Weltpolitik?",["Bismarck's policy of keeping France isolated in Europe","Russia's policy of protecting the Slav peoples of the Balkans","Germany's drive for colonies, a large navy and world-power status","Britain's policy of avoiding alliances in Europe"],2,"It began under Kaiser Wilhelm II, after Bismarck had gone."],
+    ["What was the result of the Algeciras Conference in 1906?",["Germany gained a protectorate over Morocco","Most powers backed France, and Germany was left isolated","Britain and Germany agreed to divide Morocco","France gave Germany part of the French Congo"],1,"The French Congo deal came after the second crisis, in 1911."]]},
+  {h:"The Balkans: Bosnia and the Balkan Wars",pts:[
+   "The Ottoman Empire was losing control of the Balkans, and Austria-Hungary and Russia competed for influence there.",
+   "1908: Austria-Hungary annexed Bosnia-Herzegovina, which Serbia wanted. Russia objected but backed down in 1909 when Germany stood by Austria-Hungary.",
+   "Russia felt humiliated and was determined not to back down again.",
+   "1912 to 1913: in two Balkan Wars, Serbia gained a great deal of territory and grew more confident.",
+   "Austria-Hungary saw a stronger Serbia as a threat to its own empire of many peoples."],
+   qs:[
+    ["Why did the Bosnian Crisis of 1908 to 1909 make war more likely later?",["Serbia gained Bosnia and no longer needed Russian support","Germany refused to back Austria-Hungary, weakening their alliance","Britain joined the Triple Alliance to keep peace in the Balkans","Russia was humiliated and determined not to back down a second time"],3,"In 1914 Russia did not back down."],
+    ["How did the Balkan Wars of 1912 to 1913 change Serbia?",["It gained a great deal of territory and grew more confident","It lost land to Bulgaria and turned to Austria-Hungary for help","It came back under Ottoman control","It signed a defensive alliance with Germany"],0,"A larger, bolder Serbia alarmed Austria-Hungary."]]}],
+ apply:[
+  ["Why did the Moroccan crises make Britain more hostile to Germany?",["Germany seized Morocco and closed it to British trade","Germany seemed to use threats to break the Entente and gain influence","Germany won both crises and gained large colonies in Africa","Morocco was a British colony that Germany tried to invade"],1,"Germany's pressure pushed Britain and France closer, the opposite of what it wanted."],
+  ["Which consequence of the crises before 1914 most increased the danger in July 1914?",["Every crisis had ended in a short local war","The powers agreed to settle Balkan disputes by conference","Each side believed that backing down again would mean humiliation","Germany and Russia signed a new treaty of friendship"],2,"Russia after 1909, and Germany after 1911, felt they could not retreat again."],
+  ["A student says imperial rivalry was a long-term cause of the war. Which evidence best supports this?",["Crises over Morocco and the Balkans hardened the two blocs over years","The assassination in Sarajevo took place on 28 June 1914","Germany declared war on Russia on 1 August 1914","Britain declared war after Germany invaded Belgium"],0,"The other three are short-term events of 1914."]],
+ cl:{qs:[
+  ["Which was a consequence of the First Moroccan Crisis?",["The annexation of Bosnia-Herzegovina","Closer cooperation between Britain and France","The start of the Anglo-German naval race","The Franco-Russian alliance"],1,"The naval race began with the Navy Laws of 1898, and the Franco-Russian alliance came in 1894."],
+  ["Which is a long-term rather than a short-term cause?",["The Austro-Hungarian ultimatum to Serbia","Russia's general mobilisation","Rivalry between Austria-Hungary and Russia in the Balkans","The German invasion of Belgium"],2,"It built up over decades. The others happened in July and August 1914."]],
+  task:"Choose one crisis. In two sentences, explain one consequence it had for relations between the Great Powers."},
+ recall:{prompt:"Write everything you remember about Weltpolitik, Morocco and the Balkans, 1897 to 1913.",
+  pts:[
+   ["Weltpolitik: Germany's drive for colonies, a navy and world power",/weltpolitik|world policy|colon/i],
+   ["First Moroccan Crisis, 1905, and the Algeciras Conference, 1906",/tangier|algeciras|1905|1906/i],
+   ["Second Moroccan Crisis, Agadir, 1911",/agadir|panther|1911/i],
+   ["Austria-Hungary annexed Bosnia in 1908",/bosnia|1908|annex/i],
+   ["Russia was humiliated and would not back down again",/humiliat|back down|backed down/i],
+   ["The Balkan Wars, 1912 to 1913, made Serbia larger and bolder",/balkan war|1912|1913/i]]}
+},
+{id:"L3",title:"Militarism and the arms race",dates:"1898 to 1914",lens:"Significance",
+ learn:[
+  {h:"The naval race",pts:[
+   "Under Admiral Tirpitz, Navy Laws from 1898 and 1900 began a large German battle fleet.",
+   "Britain saw this as a threat: its empire, and the food it imported, depended on control of the seas.",
+   "1906: Britain launched HMS Dreadnought, which made older battleships out of date. Both countries then raced to build dreadnoughts.",
+   "1909: the British public demanded more battleships with the slogan 'We want eight and we won't wait'.",
+   "By 1912 Britain had kept its lead, Germany had in effect lost the race, and relations began to ease."],
+   qs:[
+    ["Why did Britain see the German navy as a threat?",["Germany's navy was already larger than Britain's by 1900","Germany planned to use its fleet to invade Russia","Its empire and imported food depended on control of the seas","Britain had no battleships of its own before 1906"],2,"A navy is the one weapon an island empire cannot do without."],
+    ["What did HMS Dreadnought do to the naval race?",["Ended it by giving Britain an unbeatable lead","Made older battleships out of date, so the race began again","Forced Germany to sign a naval agreement with Britain","Allowed Germany to overtake Britain in battleships"],1,"Britain's lead in older ships counted for less, which pushed both sides to build faster."]]},
+  {h:"Armies and war plans",pts:[
+   "The continental powers used conscription and had huge trained reserves. Britain had no conscription.",
+   "1913: Germany enlarged its army, France brought in three years of military service, and Russia approved a large expansion due by 1917.",
+   "The Schlieffen Plan (1905, later changed by Moltke): to avoid a long war on two fronts, defeat France quickly through Belgium, then turn on Russia.",
+   "France's Plan XVII: an attack into Alsace-Lorraine.",
+   "Plans ran on railway timetables, so once an army mobilised it was very hard to stop."],
+   qs:[
+    ["Why did the Schlieffen Plan send German armies through Belgium?",["To get round France's strong defences on the Franco-German border","Because Belgium had asked Germany for protection","To reach Russia faster by a northern route","Because Britain had agreed to let German troops pass"],0,"It was the price of speed, and it brought Britain into the war."],
+    ["Why was mobilisation so dangerous in 1914?",["Mobilising automatically triggered every alliance's legal duties","Only Germany had the railways needed to mobilise","Plans ran on tight timetables, so mobilising was close to going to war","Mobilisation needed the approval of every Great Power"],2,"Leaders felt that whoever mobilised first had the advantage."]]}],
+ apply:[
+  ["Which evidence best supports the view that the naval race was not a direct cause of war in 1914?",["Anglo-German relations had eased after Britain kept its naval lead","Tirpitz's Navy Laws aimed to challenge British sea power","The British public demanded more dreadnoughts in 1909","Britain launched HMS Dreadnought in 1906"],0,"The other three show tension, not its easing."],
+  ["Why was the Schlieffen Plan especially significant in July 1914?",["It required Germany to wait for Russia to attack first","It had been agreed in advance with Britain and France","It was built for a long, defensive war in the east","A war with Russia meant a German attack on France at once"],3,"A crisis in the east became a war in the west within days."],
+  ["Which judgement about militarism is best supported by the evidence?",["It was found only in Germany, so Germany alone caused the war","It made leaders readier to use force and left little time for diplomacy","It mattered little, because no country had war plans in 1914","It caused the assassination at Sarajevo"],1,"Every Great Power had war plans and large armies."]],
+ cl:{qs:[
+  ["Why might a historian call the Schlieffen Plan more significant than the naval race in 1914?",["It was older, so it had more time to create tension","It was the only war plan any Great Power had","It shaped decisions in the July Crisis directly, while the naval race had eased","It brought Italy into the war on Germany's side"],2,"Significance asks how much difference a cause made to what happened."],
+  ["Which question best tests how significant a cause was?",["When did it first appear?","Which country did it involve?","How much did it cost?","Would events have gone the same way without it?"],3,"Imagining the past without a cause helps you judge how much it mattered."]],
+  task:"Which was more significant in causing the war: the naval race or the land war plans? Give one reason."},
+ recall:{prompt:"Write everything you remember about the naval race, the armies and the war plans.",
+  pts:[
+   ["Tirpitz and the Navy Laws, 1898 and 1900",/tirpitz|navy law|1898|1900/i],
+   ["HMS Dreadnought, 1906",/dreadnought|1906/i],
+   ["'We want eight and we won't wait', 1909",/eight|1909/i],
+   ["Army expansion in 1913: Germany, France's three-year service, Russia",/1913|three.year|conscription|expan/i],
+   ["Schlieffen Plan: France first, through Belgium, then Russia",/schlieffen|belgium/i],
+   ["Mobilisation by railway timetable was hard to stop",/mobilis|mobiliz|timetable|railway/i]]}
+},
+{id:"L4",title:"Nationalism and ideas",dates:"before 1914",lens:"Perspectives",
+ learn:[
+  {h:"Nationalism",pts:[
+   "Nationalism is strong loyalty to your nation, and the belief that it should be united, independent and powerful.",
+   "Serbian nationalists wanted a Greater Serbia uniting the South Slavs, including those ruled by Austria-Hungary. The Black Hand, founded in 1911, used terror.",
+   "Austria-Hungary ruled many peoples, so it saw Slav nationalism as a threat to its survival.",
+   "Russia's Pan-Slavism cast it as the protector of the Slav peoples.",
+   "In France, revanche, the wish for revenge, kept alive the demand for Alsace-Lorraine. In Germany, the Pan-German League pushed for expansion."],
+   qs:[
+    ["Why did Austria-Hungary fear Serbian nationalism so much?",["Serbia had a larger army than Austria-Hungary","It ruled many peoples, and Slav nationalism could break the empire apart","Serbia had formed an alliance with Germany","Austria-Hungary wanted Serbia to join Russia"],1,"Nationalism could unite Serbia, but it could split a multi-ethnic empire."],
+    ["What did Serbian nationalists aim for?",["Serbian control of the Ottoman capital, Constantinople","Independence from Russian rule in the Balkans","A union of Serbia with Germany and Austria-Hungary","A Greater Serbia uniting South Slavs, including those in Austria-Hungary"],3,"That aim threatened Austria-Hungary's territory directly."]]},
+  {h:"Ideas and public opinion",pts:[
+   "Social Darwinism saw nations as locked in a struggle for survival, so war could seem natural, even healthy.",
+   "Militarist values were celebrated in schools, parades and the press.",
+   "Popular newspapers and nationalist groups stirred up hostility, for example British fears of German spies and invasion.",
+   "Leaders feared that backing down in a crisis would make them look weak.",
+   "In August 1914 there were cheering crowds in some cities, though historians now think feelings were more mixed than was once believed."],
+   qs:[
+    ["How did Social Darwinism make war more likely?",["It argued that trade between nations made war unnecessary","It required governments to ally with stronger powers","It made war look like a natural test that strong nations should welcome","It led workers' parties to call strikes against war"],2,"It made war seem part of the natural order."],
+    ["How did public opinion limit leaders in 1914?",["Leaders feared that backing down would look weak and humiliating","Voters in every country could block a declaration of war","Newspapers were banned from reporting on foreign affairs","Public opinion forced every leader to call for peace talks"],0,"Pressure came from the press and nationalist groups, not from formal votes."]]}],
+ apply:[
+  ["Which best shows nationalism working as a short-term cause?",["France resented the loss of Alsace-Lorraine after 1871","Pan-Slavism grew in Russia in the late 19th century","Social Darwinist ideas spread among European writers","Bosnian Serb nationalists killed Franz Ferdinand in Sarajevo"],3,"The others built up over decades."],
+  ["Which evidence most challenges the view that nationalism alone caused the war?",["Earlier Balkan crises, full of nationalism, ended without a general war","Serbian nationalists had links to officers in Serbia's army","Austria-Hungary saw Serbia as a threat to its survival","Russia felt a duty to protect the Slav peoples"],0,"Something else had to turn nationalist tension into a European war in 1914."],
+  ["How do nationalism and the alliances together explain the spread of the war?",["Nationalism forced the alliances to break up before war began","Nationalism created the crisis, and the alliances drew in distant powers","The alliances were formed in July 1914 because of nationalism","Nationalism mattered only in countries outside the alliances"],1,"Causes are strongest when you show how they work together."]],
+ cl:{qs:[
+  ["How did Austria-Hungary's leaders see the assassination in Sarajevo?",["As a minor crime best left to the Serbian courts","As a plot organised by the Russian government","As a chance to crush Serbian nationalism before it destroyed the empire","As a reason to seek an alliance with Serbia"],2,"For them it was a question of the empire's survival."],
+  ["How did Russia's leaders see Austria-Hungary's ultimatum to Serbia?",["As a fair demand that Serbia should accept in full","As an attack on a fellow Slav state that Russia could not ignore again","As a matter for Britain alone to settle","As proof that Germany would stay out of any war"],1,"Remember 1909: Russia had backed down once already."]],
+  task:"Choose one country. In two sentences, explain how its leaders saw the crisis of July 1914, and why."},
+ recall:{prompt:"Write everything you remember about nationalism, Social Darwinism and public opinion before 1914.",
+  pts:[
+   ["Serbian nationalism and a Greater Serbia; the Black Hand",/serbia|black hand/i],
+   ["Austria-Hungary's empire of many peoples felt threatened",/many peoples|multi.?ethnic|nationalities|break.{0,20}apart|surviv/i],
+   ["Russia's Pan-Slavism",/pan.?slav|slav/i],
+   ["French revanche over Alsace-Lorraine",/revanch|alsace|lorraine/i],
+   ["Social Darwinism: nations struggle for survival",/darwin|struggle|surviv/i],
+   ["Public opinion and the press put pressure on leaders",/public|press|newspaper|opinion/i]]}
+},
+{id:"L5",title:"The July Crisis",dates:"28 June to 4 August 1914",lens:"Cause and consequence, and perspectives",
+ learn:[
+  {h:"From Sarajevo to war on Serbia",pts:[
+   "28 June: Gavrilo Princip killed Archduke Franz Ferdinand and his wife Sophie in Sarajevo.",
+   "5 to 6 July: Germany gave Austria-Hungary the 'blank cheque', a promise of support against Serbia.",
+   "23 July: Austria-Hungary sent Serbia an ultimatum with a 48-hour deadline.",
+   "25 July: Serbia accepted most demands but not all. It refused to let Austro-Hungarian officials take part in the investigation on its soil. Austria-Hungary broke off relations.",
+   "28 July: Austria-Hungary declared war on Serbia."],
+   qs:[
+    ["How did Serbia reply to the ultimatum?",["It rejected every demand and asked Russia to attack","It accepted every demand, but Austria-Hungary declared war anyway","It accepted most demands but refused some, so Austria-Hungary broke off relations","It ignored the ultimatum and asked Britain to step in"],2,"The refusal let Austria-Hungary claim that Serbia had rejected the ultimatum."],
+    ["Why did the blank cheque matter?",["It encouraged Austria-Hungary to take a hard line, sure of German support","It promised German money to rebuild Sarajevo","It warned Austria-Hungary not to go to war with Serbia","It committed Britain to stay out of a Balkan war"],0,"Without it, Austria-Hungary might not have risked war with Russia."]]},
+  {h:"From a Balkan war to a European war",pts:[
+   "30 July: Russia ordered general mobilisation.",
+   "1 August: after Russia ignored its demand to stop, Germany declared war on Russia.",
+   "2 August: Germany demanded passage through Belgium. Belgium refused.",
+   "3 August: Germany declared war on France.",
+   "4 August: Germany invaded Belgium, and Britain declared war on Germany."],
+   qs:[
+    ["Why did Germany declare war on France, when France had not attacked Germany?",["France had invaded Alsace-Lorraine on 1 August","The Schlieffen Plan required Germany to defeat France first","France had refused to leave the Triple Entente","Britain had asked Germany to attack France"],1,"A war with Russia meant a war with France under the plan."],
+    ["What did Belgium do when Germany demanded passage on 2 August?",["Agreed, so long as Germany paid for any damage","Asked Russia to send troops to defend it","Refused, and German troops invaded on 4 August","Declared war on France to support Germany"],2,"The invasion brought Britain into the war."]]}],
+ apply:[
+  ["Which decision directly widened the war from Austria-Hungary and Serbia to the Great Powers?",["Austria-Hungary's declaration of war on Serbia on 28 July","Serbia's reply to the ultimatum on 25 July","Britain's proposal for a conference of the powers","Russia's general mobilisation on 30 July"],3,"Germany answered it with a declaration of war on Russia."],
+  ["Which is a short-term rather than a long-term cause?",["The blank cheque of 5 to 6 July 1914","The Franco-Russian alliance of 1894","Social Darwinist ideas of struggle","The Anglo-German naval race"],0,"Short-term causes belong to the crisis itself."],
+  ["What does the July Crisis show about how the causes worked together?",["One country planned every step of the crisis in advance","Long-term tensions turned a local crisis into a general war through a chain of decisions","The war began by accident, without any leader choosing war","Long-term causes played no part once the assassination had happened"],1,"Every step was a decision, made in a setting shaped by long-term causes."]],
+ cl:{qs:[
+  ["Which historian argued that Germany's leaders bore the main responsibility?",["Christopher Clark","Margaret MacMillan","Fritz Fischer"],2,"Fischer published his argument in 1961."],
+  ["What does Christopher Clark's idea of 'sleepwalkers' suggest?",["Germany's leaders planned the war carefully for years","Leaders in many capitals made choices without seeing where they would lead","Nationalist crowds forced leaders into war against their will","Military timetables, not leaders, made every decision"],1,"Clark spreads responsibility across several governments."]],
+  task:"Whose view of the July Crisis do you find most convincing: Fischer, Clark or MacMillan? Give one reason, with evidence."},
+ recall:{prompt:"Write the July Crisis from memory, in order, with as many dates as you can.",
+  pts:[
+   ["28 June: Princip kills Franz Ferdinand in Sarajevo",/28 june|sarajevo|princip|franz/i],
+   ["5 to 6 July: the blank cheque",/blank cheque|5 july|6 july/i],
+   ["23 July: the ultimatum to Serbia",/ultimatum|23 july/i],
+   ["28 July: Austria-Hungary declares war on Serbia",/28 july/i],
+   ["30 July: Russian general mobilisation",/30 july|mobilis|mobiliz/i],
+   ["1 August: Germany declares war on Russia",/1 august|1st august/i],
+   ["4 August: Germany invades Belgium; Britain declares war",/4 august|belgium/i]]}
+}];
+/* ============ STATE ============ */
+var KEY="ibh28-ww1-causes-labs-v1";
+var S={pts:0,streak:0,best:0,qz:{},pb:{},view:"hub",lab:0,sub:0,lw:{},rc:{},done:{}};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in o)S[k]=o[k];}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+load();
+/* ============ HELPERS ============ */
+function el(tag,attrs,kids){var e=document.createElement(tag);attrs=attrs||{};for(var k in attrs){var v=attrs[k];if(v===undefined||v===null||v===false)continue;if(k==="text")e.textContent=v;else if(k==="html")e.innerHTML=v;else if(k==="class")e.className=v;else if(k.indexOf("on")===0&&typeof v==="function")e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}
+ (kids||[]).forEach(function(c){if(c==null)return;e.appendChild(typeof c==="string"?document.createTextNode(c):c);});return e;}
+function words(t){t=(t||"").trim();return t?t.split(/\s+/).length:0;}
+var toastT;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show");},2200);}
+function hud(){document.getElementById("nPts").textContent=S.pts;document.getElementById("nStr").textContent=S.streak;document.getElementById("nBest").textContent=S.best;}
+function bump(id){var c=document.getElementById(id);c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");}
+function addPts(n){S.pts+=n;hud();bump("cPts");save();}
+function hit(){S.streak++;if(S.streak>S.best)S.best=S.streak;addPts(10+Math.min(S.streak,10));bump("cStr");
+ if(S.streak%5===0){confetti(90);toast("🔥 "+S.streak+" in a row!");}}
+function miss(){if(S.streak>=3)toast("Streak reset. Go again.");S.streak=0;hud();save();}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* confetti */
+var cv=document.getElementById("confetti"),cx=cv.getContext("2d"),parts=[],raf=null;
+function sizeCv(){cv.width=innerWidth;cv.height=innerHeight;}addEventListener("resize",sizeCv);sizeCv();
+function confetti(n){var cols=["#FF4D94","#EED296","#3BA060","#33587A","#E0A52A","#FFFFFF"];for(var i=0;i<(n||120);i++)parts.push({x:innerWidth*(.2+.6*Math.random()),y:-20-Math.random()*innerHeight*.3,vx:(Math.random()-.5)*6,vy:2+Math.random()*4,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:8+Math.random()*8,c:cols[i%cols.length],life:0});
+ if(!raf)raf=requestAnimationFrame(tick);}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(function(p){return p.y<cv.height+30&&p.life<400;});
+ parts.forEach(function(p){p.life++;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.99;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();});
+ raf=parts.length?requestAnimationFrame(tick):null;if(!raf)cx.clearRect(0,0,cv.width,cv.height);}
+
+/* timer */
+var activeTimer=null;
+function timer(defMin){var total=defMin*60,left=total,run=false,iv=null;
+ var clock=el("span",{class:"clock",text:fmt(left)}),bar=el("i"),wrap;
+ function fmt(s){var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x;}
+ function draw(){clock.textContent=fmt(left);bar.style.width=(100*(1-left/total))+"%";go.textContent=run?"Pause":(left<total?"Resume":"Start");go.className=run?"on":"";}
+ function stop(){run=false;clearInterval(iv);draw();}
+ function tickT(){if(!document.body.contains(wrap)){clearInterval(iv);return;}left--;if(left<=0){left=0;stop();wrap.classList.add("end");toast("⏰ Time! Finish your sentence.");}draw();}
+ var go=el("button",{text:"Start",onclick:function(){if(run)stop();else{if(left<=0)left=total;wrap.classList.remove("end");run=true;iv=setInterval(tickT,1000);draw();}}});
+ var presets=[3,5,8,10,15].map(function(m){return el("button",{text:m+" min",onclick:function(){stop();total=left=m*60;wrap.classList.remove("end");draw();}});});
+ wrap=el("div",{class:"timer"},[el("span",{text:"⏱"}),clock,go,el("button",{text:"Reset",onclick:function(){stop();left=total;wrap.classList.remove("end");draw();}}),el("span",{class:"bar"},[bar])].concat(presets));
+ draw();return wrap;}
+
+/* textarea with word count */
+function writeBox(get,set,rows,target,ph){var ta=el("textarea",{rows:rows||8,placeholder:ph||""});ta.value=get()||"";
+ var wc=el("div",{class:"wc"});function upd(){var n=words(ta.value);wc.innerHTML="<b>"+n+"</b> words"+(target?" · aim for "+target:"");}
+ ta.addEventListener("input",function(){set(ta.value);save();upd();});upd();return el("div",{},[ta,wc]);}
+
+/* ============ QUIZ ENGINE ============ */
+function quiz(key,qs,opts){opts=opts||{};
+ var st=S.qz[key]||(S.qz[key]={i:0,ans:{},missed:[],round:0,order:null,done:false,times:{}});
+ if(!st.times)st.times={};
+ var swIv=null;
+ if(!st.order||st.order.length!==qs.length)st.order=shuffle(qs.map(function(_,i){return i;}));
+ var box=el("div",{class:"card"});
+ function render(){box.innerHTML="";clearInterval(swIv);
+  if(st.done){box.appendChild(summary());return;}
+  var list=st.round===0?st.order:st.missed, pos=st.i;
+  if(pos>=list.length){
+   if(st.round===0&&st.missed.length){st.round=1;st.i=0;st.missed=shuffle(st.missed);save();return render();}
+   if(st.round>0){var still=st.missed.filter(function(q){return st.ans["r"+q]!==true;});if(still.length){st.missed=shuffle(still);st.i=0;save();return render();}}
+   st.done=true;save();confetti(140);toast("✅ Round complete!");if(opts.onDone)opts.onDone();return render();}
+  var qi=list[pos],q=qs[qi];
+  var sw=el("span",{class:"sw",title:"Your time for this question",text:"⏱ 0.0s"}),t0=performance.now();
+  swIv=setInterval(function(){if(!document.body.contains(sw)){clearInterval(swIv);return;}sw.textContent="⏱ "+((performance.now()-t0)/1000).toFixed(1)+"s";},100);
+  box.appendChild(el("div",{class:"qz-head"},[el("span",{class:"label",text:st.round===0?"Question "+(pos+1)+" of "+list.length:"Second chance: "+(pos+1)+" of "+list.length}),el("span",{class:"small muted",text:opts.title||""}),sw]));
+  var pr=el("div",{class:"prog"},[el("i")]);pr.firstChild.style.width=(100*pos/list.length)+"%";box.appendChild(pr);
+  box.appendChild(el("div",{class:"qz-q",text:q[0]}));
+  var oi=shuffle(q[1].map(function(_,i){return i;}));var btns=[];var fb=el("div");
+  oi.forEach(function(i){var b=el("button",{class:"opt",text:q[1][i],onclick:function(){
+    btns.forEach(function(x){x.disabled=true;});
+    clearInterval(swIv);var secs=(performance.now()-t0)/1000;sw.textContent="⏱ "+secs.toFixed(1)+"s";
+    var ok=i===q[2];
+    if(st.round===0)st.times[qi]=Math.round(secs*10)/10;
+    var fast=ok&&secs<5;if(fast){sw.classList.add("fast");addPts(5);}
+    if(ok){b.classList.add("right");hit();}else{b.classList.add("wrong");btns.forEach(function(x){if(x._i===q[2])x.classList.add("missed");});miss();}
+    if(st.round===0){st.ans[qi]=ok;if(!ok)st.missed.push(qi);}else{st.ans["r"+qi]=ok;}
+    save();
+    fb.appendChild(el("div",{class:"note "+(ok?"ok":"fix")},[el("b",{text:ok?"Right. ":"Not quite. The answer is: "+q[1][q[2]]+". "}),q[3],el("span",{class:"speed",text:secs.toFixed(1)+"s"+(fast?" ⚡ speed bonus +5":"")})]));
+    fb.appendChild(el("div",{class:"nextrow"},[el("span"),el("button",{class:"btn",text:"Next question",onclick:function(){st.i++;save();render();}})]));
+   }});b._i=i;btns.push(b);box.appendChild(b);});
+  box.appendChild(fb);}
+ function summary(){var first=st.order.filter(function(i){return st.ans[i]===true;}).length;
+  var w=el("div",{},[el("h3",{text:"Round complete: "+first+" of "+qs.length+" right first time"})]);
+  var tv=st.order.map(function(i){return st.times[i];}).filter(function(x){return typeof x==="number";});
+  if(tv.length===qs.length){var tot=tv.reduce(function(a,b){return a+b;},0),fastest=Math.min.apply(null,tv);
+   S.pb=S.pb||{};var pb=S.pb[key];var isPb=false;
+   if(!st.pbChecked){st.pbChecked=true;if(first===qs.length&&(pb===undefined||tot<pb)){S.pb[key]=Math.round(tot*10)/10;isPb=pb!==undefined;st.newPb=isPb;}save();if(st.newPb){confetti(160);toast("🏆 New personal best!");}}
+   var best=S.pb[key];
+   w.appendChild(el("div",{class:"stats",style:"margin:6px 0 16px"},[
+    el("div",{class:"stat"},[el("b",{text:tot.toFixed(1)+"s"}),"total time"]),
+    el("div",{class:"stat"},[el("b",{text:(tot/tv.length).toFixed(1)+"s"}),"average per question"]),
+    el("div",{class:"stat"},[el("b",{text:fastest.toFixed(1)+"s"}),"fastest answer"]),
+    el("div",{class:"stat"},[el("b",{text:best!==undefined?best.toFixed(1)+"s":"–"}),st.newPb?"🏆 new personal best":"personal best (all right)"])]));
+   if(best===undefined)w.appendChild(el("p",{class:"small muted",text:"Get every question right first time to set a personal best. Play again to beat your time."}));}
+  var missed=st.order.filter(function(i){return st.ans[i]!==true;});
+  if(missed.length){w.appendChild(el("p",{class:"muted",text:"Flashcards for the ones you missed. Click a card to flip it."}));
+   var g=el("div",{class:"fc-wrap"});missed.forEach(function(i){var q=qs[i];var c=el("div",{class:"fc",onclick:function(){c.classList.toggle("flip");}},[el("div",{class:"in"},[el("div",{class:"f",text:q[0]}),el("div",{class:"b",html:"<div><b>"+q[1][q[2]]+"</b><br><span class='small'>"+q[3]+"</span></div>"})])]);g.appendChild(c);});w.appendChild(g);}
+  else w.appendChild(el("p",{class:"note ok",text:"Every one right first time. Brilliant."}));
+  w.appendChild(el("div",{class:"nextrow"},[el("button",{class:"btn ghost sm",text:"Play again: beat your time",onclick:function(){S.qz[key]=null;delete S.qz[key];save();var n=quiz(key,qs,opts);box.replaceWith(n);}}),el("span")]));
+  return w;}
+ render();return box;}
+function qdone(key){return !!(S.qz[key]&&S.qz[key].done);}
+
+
+function refreshNav(){var h=document.querySelector(".gatehint");if(h)h.textContent="";}
+function labQs(L){var a=[];L.learn.forEach(function(x){a=a.concat(x.qs);});return a.concat(L.apply,L.cl.qs);}
+function subsFor(L){return [
+ {t:"Learn: "+L.learn[0].h,r:function(){return teach(L,0);}},
+ {t:"Learn: "+L.learn[1].h,r:function(){return teach(L,1);}},
+ {t:"Apply",r:function(){return el("div",{},[el("h2",{text:"Apply what you know"}),el("p",{class:"muted",text:"More than one answer may look right. Choose the best one."}),quiz(L.id+"-apply",L.apply,{title:L.title})]);}},
+ {t:L.lens,r:function(){return lensScreen(L);}},
+ {t:"Recall",r:function(){return recallScreen(L);}},
+ {t:"Mastery",r:function(){return el("div",{},[el("h2",{text:"Mastery round"}),el("p",{class:"muted",text:"Every question from this lab, in a new order. Get them all right first time to set a personal best, then beat it."}),quiz(L.id+"-mastery",labQs(L),{title:L.title,onDone:function(){S.done[L.id]=1;save();}})]);}}];}
+function teach(L,i){var T=L.learn[i];
+ return el("div",{class:"grid2"},[el("div",{class:"card paper"},[el("span",{class:"label",text:L.dates}),el("h2",{text:T.h}),el("ul",{class:"pts"},T.pts.map(function(p){return el("li",{text:p});}))]),
+  el("div",{},[quiz(L.id+"-l"+i,T.qs,{title:"Check"})])]);}
+function lensScreen(L){var k=L.id;
+ return el("div",{class:"grid2"},[el("div",{},[el("h2",{text:"Concept: "+L.lens}),quiz(k+"-lens",L.cl.qs,{title:L.lens})]),
+  el("div",{class:"card"},[el("span",{class:"label",text:"Write"}),el("p",{text:L.cl.task}),timer(3),
+   writeBox(function(){return S.lw[k];},function(v){S.lw[k]=v;},5,"Two sentences"),
+   el("div",{class:"nextrow"},[el("span"),el("button",{class:"btn ghost sm",text:"Done",onclick:function(){if(words(S.lw[k])<12){toast("Write two full sentences first.");return;}if(!S.done[k+"w"]){S.done[k+"w"]=1;addPts(15);confetti(70);toast("✍️ +15");save();}}})])])]);}
+function recallScreen(L){var k=L.id,R=S.rc[k]||(S.rc[k]={txt:"",checked:false,own:{}});var res=el("div");
+ function check(){res.innerHTML="";var got=0;
+  var rows=L.recall.pts.map(function(p,i){var found=p[1].test(R.txt)||!!R.own[i];if(found)got++;
+   var b=el("button",{class:"btn ghost sm",text:"I had this",onclick:function(){R.own[i]=1;save();check();}});
+   return el("div",{class:"rrow "+(found?"ok":"miss")},[el("span",{class:"t",text:found?"✓":"Missed"}),el("span",{class:"rt",text:p[0]}),found?null:b]);});
+  res.appendChild(el("div",{class:"card"},[el("h3",{text:"You remembered "+got+" of "+L.recall.pts.length}),el("div",{},rows),el("p",{class:"small muted",text:"The check looks for key words. If you wrote it another way, press 'I had this'."})]));
+  var missed=L.recall.pts.filter(function(p,i){return !(p[1].test(R.txt)||R.own[i]);});
+  if(missed.length){var g=el("div",{class:"fc-wrap"});missed.forEach(function(p){var c=el("div",{class:"fc",onclick:function(){c.classList.toggle("flip");}},[el("div",{class:"in"},[el("div",{class:"f",text:"Flip to learn"}),el("div",{class:"b",text:p[0]})])]);g.appendChild(c);});
+   res.appendChild(el("div",{class:"card"},[el("span",{class:"label",text:"Learn the ones you missed"}),g,el("p",{class:"small muted",style:"margin-top:10px",text:"Then clear your answer and try again from memory."}),
+    el("button",{class:"btn ghost sm",text:"Try again from memory",onclick:function(){R.txt="";R.own={};R.checked=false;save();render();}})]));}
+  else if(R.checked){if(!S.done[k+"r"]){S.done[k+"r"]=1;addPts(30);confetti(150);toast("🧠 Full recall! +30");save();}}}
+ var box=writeBox(function(){return R.txt;},function(v){R.txt=v;},9,null,"Write from memory. No notes.");
+ var ui=el("div",{class:"grid2"},[el("div",{},[el("h2",{text:"Recall from memory"}),el("p",{text:L.recall.prompt}),timer(4),box,
+   el("div",{class:"nextrow"},[el("span"),el("button",{class:"btn",text:"Check what I remembered",onclick:function(){if(words(R.txt)<5){toast("Write what you remember first.");return;}R.checked=true;save();check();}})])]),res]);
+ if(R.checked)check();return ui;}
+
+
+function labStats(L){var m=S.qz[L.id+"-mastery"],R=S.rc[L.id];var n=labQs(L).length;
+ var first=m&&m.order?m.order.filter(function(i){return m.ans[i]===true;}).length:null;
+ var rec=null;if(R&&R.checked){rec=L.recall.pts.filter(function(p,i){return p[1].test(R.txt||"")||(R.own&&R.own[i]);}).length;}
+ return {done:!!S.done[L.id],first:first,n:n,mDone:!!(m&&m.done),rec:rec,rn:L.recall.pts.length,pb:S.pb[L.id+"-mastery"]};}
+function today(){var d=new Date();return d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});}
+function resultsText(){var out=["The causes of the First World War: study labs","Results on "+today(),""];
+ LABS.forEach(function(L,i){var t=labStats(L);out.push("Lab "+(i+1)+": "+L.title);
+  out.push("  Mastery: "+(t.mDone?t.first+" of "+t.n+" right first time":"not finished")+(t.pb!==undefined?" · best time "+t.pb.toFixed(1)+"s":""));
+  out.push("  Recall: "+(t.rec!==null?t.rec+" of "+t.rn+" key points":"not done"));});
+ out.push("","Points: "+S.pts+" · Best streak: "+S.best);return out.join("\n");}
+function drawCard(){var W=1000,rowH=118,H=200+LABS.length*rowH+75,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+ x.fillStyle="#F2EFE8";x.fillRect(0,0,W,H);x.fillStyle="#131C31";x.fillRect(0,0,W,150);
+ x.fillStyle="#FF4D94";x.fillRect(0,150,W,8);
+ x.fillStyle="#fff";x.font="700 36px Segoe UI, Helvetica, Arial, sans-serif";x.fillText("The causes of the First World War",48,68);
+ x.fillStyle="#EED296";x.font="600 22px Segoe UI, Helvetica, Arial, sans-serif";x.fillText("Study lab results · "+today(),48,112);
+ LABS.forEach(function(L,i){var t=labStats(L),y=190+i*rowH;
+  x.fillStyle="#fff";x.beginPath();if(x.roundRect)x.roundRect(40,y,W-80,rowH-16,16);else x.rect(40,y,W-80,rowH-16);x.fill();
+  x.fillStyle=t.mDone?"#3BA060":"#131C31";x.beginPath();x.arc(88,y+51,24,0,7);x.fill();
+  x.fillStyle="#fff";x.font="800 22px Segoe UI, Helvetica, Arial, sans-serif";x.textAlign="center";x.fillText(t.mDone?"✓":String(i+1),88,y+59);x.textAlign="left";
+  x.fillStyle="#131C31";x.font="700 24px Segoe UI, Helvetica, Arial, sans-serif";x.fillText(L.title,130,y+42);
+  x.fillStyle="#566074";x.font="500 19px Segoe UI, Helvetica, Arial, sans-serif";
+  x.fillText("Mastery: "+(t.mDone?t.first+"/"+t.n+" first time":"not finished")+(t.pb!==undefined?"   ·   best "+t.pb.toFixed(1)+"s":"")+"   ·   Recall: "+(t.rec!==null?t.rec+"/"+t.rn:"not done"),130,y+76);});
+ var fy=200+LABS.length*rowH;x.fillStyle="#131C31";x.font="700 26px Segoe UI, Helvetica, Arial, sans-serif";
+ x.fillText("★ "+S.pts+" points      🔥 best streak "+S.best,48,fy+40);return c;}
+function resultsScreen(){var c=drawCard(),url=c.toDataURL("image/jpeg",0.92);
+ var img=el("img",{src:url,alt:"Results card",style:"width:100%;max-width:720px;border-radius:12px;border:1px solid var(--line);display:block"});
+ var ta=el("textarea",{rows:9,readonly:true});ta.value=resultsText();
+ return el("div",{class:"start"},[el("button",{class:"btn ghost sm",text:"← All labs",onclick:function(){S.view="hub";save();render();}}),
+  el("h1",{style:"margin-top:14px",text:"Your results"}),
+  el("div",{class:"grid2",style:"grid-template-columns:1.4fr 1fr"},[img,el("div",{},[el("div",{class:"card"},[el("span",{class:"label",text:"Send it as a picture"}),
+    el("p",{html:"<b>On a computer:</b> right-click the picture and choose <i>Save image as</i>, or <i>Copy image</i>."}),
+    el("p",{html:"<b>On a phone or tablet:</b> press and hold the picture, then save or share it."}),
+    el("p",{class:"small muted",text:"You can also take a screenshot of this page."}),
+    el("button",{class:"btn sm",text:"Copy picture",onclick:function(){try{c.toBlob(function(b){navigator.clipboard.write([new ClipboardItem({"image/png":b})]).then(function(){toast("📋 Picture copied: paste it into your message");},function(){toast("Right-click the picture and choose Copy image.");});},"image/png");}catch(e){toast("Right-click the picture and choose Copy image.");}}})]),
+   el("div",{class:"card"},[el("span",{class:"label",text:"Or send it as text"}),ta,el("button",{class:"btn ghost sm",style:"margin-top:8px",text:"Copy text",onclick:function(){var t=resultsText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("📋 Copied!");},function(){ta.select();try{document.execCommand("copy");toast("📋 Copied!");}catch(e){toast("Select the text and copy it.");}});}})])])])]);}
+
+function hub(){var w=el("div",{class:"start"},[el("span",{class:"label",text:"IB History · Paper 2 · Conflict"}),el("h1",{text:"The causes of the First World War"}),
+  el("p",{class:"muted",text:"Five short labs. Learn the content, test it, recall it from memory, then master it."})]);
+ LABS.forEach(function(L,i){var pb=S.pb[L.id+"-mastery"];var done=!!S.done[L.id];
+  w.appendChild(el("div",{class:"labcard"+(done?" done":"")},[el("span",{class:"num",text:done?"✓":String(i+1)}),
+   el("div",{class:"lt"},[el("b",{text:L.title}),el("div",{class:"small muted",text:L.dates+" · Concept: "+L.lens+(pb!==undefined?" · Best mastery time "+pb.toFixed(1)+"s":"")})]),
+   el("button",{class:"btn"+(done?" ghost":""),text:done?"Play again":"Start",onclick:function(){S.view="lab";S.lab=i;S.sub=0;save();render();scrollTo(0,0);}})]));});
+ var all=LABS.every(function(L){return S.done[L.id];});
+ w.appendChild(el("div",{class:"card",style:"margin-top:18px;display:flex;align-items:center;gap:16px"},[el("div",{style:"flex:1"},[el("b",{text:"Send your results to your teacher"}),el("div",{class:"small muted",text:"Make a picture of your scores to save or share."})]),el("button",{class:"btn",text:"Make my results card",onclick:function(){S.view="results";save();render();scrollTo(0,0);}})]));
+ w.appendChild(el("div",{class:"card",style:"margin-top:18px"},[el("span",{class:"label",text:all?"All five labs mastered":"When you have mastered all five"}),
+  el("p",{text:"Use what you know in the Paper 2 workshop: social factors and the causes of conflict."}),el("a",{class:"btn",href:"https://claude.ai/artifact/745FXWADoZnZuHijBBJv9k",target:"_blank",rel:"noopener",text:"Open the workshop"})]));
+ return w;}
+
+function render(){var app=document.getElementById("app");app.innerHTML="";hud();
+ if(S.view==="results"){app.appendChild(resultsScreen());return;}
+ if(S.view!=="lab"){app.appendChild(hub());return;}
+ var L=LABS[S.lab],subs=subsFor(L);if(S.sub>=subs.length)S.sub=subs.length-1;save();
+ var main=el("main",{class:"main"});
+ main.appendChild(el("div",{class:"labhead"},[el("button",{class:"btn ghost sm",text:"← All labs",onclick:function(){S.view="hub";save();render();}}),el("h2",{style:"margin:0",text:"Lab "+(S.lab+1)+": "+L.title})]));
+ var tabs=el("div",{class:"subtabs"});subs.forEach(function(s,j){tabs.appendChild(el("span",{class:j===S.sub?"on":"",style:"cursor:pointer",text:(j+1)+". "+s.t,onclick:function(){S.sub=j;save();render();}}));});
+ main.appendChild(tabs);main.appendChild(subs[S.sub].r());
+ var last=S.sub===subs.length-1;
+ main.appendChild(el("div",{class:"nextrow"},[el("button",{class:"btn ghost",text:"Back",onclick:function(){if(S.sub>0)S.sub--;else S.view="hub";save();render();scrollTo(0,0);}}),el("span",{class:"gatehint"}),
+  el("button",{class:"btn",text:last?(S.lab<LABS.length-1?"Next lab":"Finish"):"Next",onclick:function(){if(!last){S.sub++;}else{if(!S.done["c"+L.id]){S.done["c"+L.id]=1;addPts(25);}confetti(160);toast("✅ Lab "+(S.lab+1)+" complete!");if(S.lab<LABS.length-1){S.lab++;S.sub=0;}else S.view="hub";}save();render();scrollTo(0,0);}})]));
+ app.appendChild(main);}
+render();
+
+</script>
+</body>
+</html>
