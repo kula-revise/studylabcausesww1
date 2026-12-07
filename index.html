@@ -547,7 +547,7 @@ function hub(){var w=el("div",{class:"start"},[el("span",{class:"label",text:"IB
    el("div",{class:"lt"},[el("b",{text:L.title}),el("div",{class:"small muted",text:L.dates+" · Concept: "+L.lens+(pb!==undefined?" · Best mastery time "+pb.toFixed(1)+"s":"")})]),
    el("button",{class:"btn"+(done?" ghost":""),text:done?"Play again":"Start",onclick:function(){S.view="lab";S.lab=i;S.sub=0;save();render();scrollTo(0,0);}})]));});
  var all=LABS.every(function(L){return S.done[L.id];});
- w.appendChild(el("div",{class:"card",style:"margin-top:18px;display:flex;align-items:center;gap:16px"},[el("div",{style:"flex:1"},[el("b",{text:"Send your results to your teacher"}),el("div",{class:"small muted",text:"Make a picture of your scores to save or share."})]),el("button",{class:"btn",text:"Make my results card",onclick:function(){S.view="results";save();render();scrollTo(0,0);}})]));
+ w.appendChild(el("div",{class:"card",style:"margin-top:18px;display:flex;align-items:center;gap:16px"},[el("div",{style:"flex:1"},[el("b",{text:"Send your results to Leah"}),el("div",{class:"small muted",text:"Make a picture of your scores to save or share."})]),el("button",{class:"btn",text:"Make my results card",onclick:function(){S.view="results";save();render();scrollTo(0,0);}})]));
  w.appendChild(el("div",{class:"card",style:"margin-top:18px"},[el("span",{class:"label",text:all?"All five labs mastered":"When you have mastered all five"}),
   el("p",{text:"Use what you know in the Paper 2 workshop: social factors and the causes of conflict."}),el("a",{class:"btn",href:"https://claude.ai/artifact/745FXWADoZnZuHijBBJv9k",target:"_blank",rel:"noopener",text:"Open the workshop"})]));
  return w;}
